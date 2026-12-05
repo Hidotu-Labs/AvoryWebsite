@@ -1,9 +1,7 @@
 # AvoryWebsite
 
-Official website for [AvoryOS](https://github.com/Hidotu-Labs/AvoryOS) — an open-source, monolithic hobby operating system kernel for x86_64 written in C and Assembly.
+Official website for [AvoryOS](https://github.com/Hidotu-Labs/AvoryOS), an open-source hobby operating system with an x86_64 desktop and an experimental AArch64 port.
 
-### Features
-- Modern dark/light responsive design with glassmorphism effects
-- Interactive screenshot lightbox gallery featuring KDE Plasma 6 & XFCE4 / Minecraft
-- Comprehensive architecture breakdowns (NVMe, GPT, LinuxKPI, Dual musl/glibc runtimes, and Networking)
-- Up-to-date build and quickstart instructions from the Rewrite branch
+The static site includes a responsive dark/light theme, a screenshot gallery, and an [AvoryOS documentation overview](kernel-docs.html) covering boot and memory, scheduler and syscalls, filesystems and storage, graphics and networking, and userland and builds.
+
+The site summarizes the [upstream documentation](https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/index.md). When updating the site, verify commands and hardware claims against the corresponding upstream guide.

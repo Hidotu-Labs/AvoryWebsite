@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="AvoryOS Documentation — ascentdrm, LinuxKPI, AMDGPU, Nouveau, IPv4/IPv6 networking, audio, Evdev, and USB controllers." />
+  <title>Kernel Docs: Graphics, Net &amp; I/O — AvoryOS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="AvoryOS" />
+        <span>AvoryOS</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#screenshots">Screenshots</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#userland">Userland</a>
+        <a href="index.html#building">Building</a>
+        <a href="kernel-docs.html" class="active">Docs</a>
+        <a href="https://github.com/Hidotu-Labs/AvoryOS">GitHub</a>
+        <button id="theme-toggle" type="button" aria-label="Toggle theme">Dark/Light</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="doc-subnav" aria-label="Documentation Pages">
+      <a href="kernel-docs.html">1. Overview &amp; Layout</a>
+      <a href="docs-boot-memory.html">2. Boot &amp; Memory</a>
+      <a href="docs-scheduler-syscalls.html">3. Scheduler, Syscalls &amp; QEMU</a>
+      <a href="docs-vfs-storage.html">4. VFS &amp; Storage</a>
+      <a href="docs-graphics-net.html" class="active">5. Graphics &amp; Net</a>
+      <a href="docs-userland-build.html">6. Userland &amp; Build</a>
+    </div>
+
+    <h1>Graphics, LinuxKPI, Networking &amp; I/O</h1>
+    <p class="lead">Display and device support in the desktop image and QEMU.</p>
+
+    <h2>Graphics and LinuxKPI</h2>
+    <p>The kernel includes a framebuffer console, native DRM, and VirtIO-GPU. The default QEMU profile enables virgl and Venus. Set <code>RUN_VIRGL=0</code> for 2D VirtIO graphics or <code>RUN_VENUS=0</code> to disable guest Vulkan while keeping virgl enabled. AMDGPU and Nouveau are LinuxKPI development paths whose status varies by hardware and workload.</p>
+
+    <h2>Networking</h2>
+    <p>The native stack includes IPv4, IPv6, TCP, UDP, DHCP, and raw ICMP. Native wired drivers include RTL8139, e1000, and e1000e. QEMU uses user-mode networking with RTL8139 by default. Change the emulated adapter with <code>RUN_NIC</code>. The desktop image configures interfaces in userspace by default. Use <code>kernel_dhcp=1</code> to opt into kernel DHCP.</p>
+
+    <h2>USB and Audio</h2>
+    <p>The USB tree includes xHCI, EHCI, OHCI, and UHCI, keyboard and mouse HID, and Bulk-Only Transport mass storage. Audio paths include Intel HDA, AC'97, SB16, and USB audio. QEMU defaults to HDA. Select USB audio with <code>make run RUN_AUDIO=usb</code>.</p>
+    <p>See <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/graphics/display-desktop-and-gpu-support.md">display and GPU support</a>, <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/graphics/linuxkpi-driver-development.md">LinuxKPI development</a>, <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/kernel/networking.md">networking</a>, and <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/kernel/usb-and-audio.md">USB and audio</a>.</p>
+
+    <div class="pager">
+      <a href="docs-vfs-storage.html">← Previous: 4. VFS, Filesystems &amp; Storage</a>
+      <a href="docs-userland-build.html">Next: 6. Userland &amp; Build →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>AvoryOS Documentation &mdash; Hidotu-Labs &bull; GPL-2.0</span>
+      <span><a href="index.html">Home</a> &bull; <a href="https://github.com/Hidotu-Labs/AvoryOS">GitHub</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var btn = document.getElementById('theme-toggle');
+      if (localStorage.getItem('avory_theme') === 'dark') document.body.classList.add('dark');
+      btn.addEventListener('click', function() {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('avory_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+      });
+    })();
+  </script>
+
+</body>
+</html>

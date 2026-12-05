@@ -3,298 +3,96 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="AvoryOS — An open source, 64-bit monolithic operating system kernel for x86_64 written in C and Assembly." />
-  <title>AvoryOS — 64-bit Operating System</title>
+  <meta name="description" content="AvoryOS — An open-source, 64-bit monolithic operating system kernel for x86_64 written in C and Assembly." />
+  <title>AvoryOS</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- Top Header Navigation -->
-  <div id="top-bar">
-    <div class="top-bar-inner">
-      <div class="brand">
-        <a href="/" class="brand-link">
-          <img src="assets/logo.png" alt="AvoryOS" class="brand-logo" />
-          <span class="brand-name">AvoryOS</span>
-        </a>
-      </div>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="AvoryOS" />
+        <span>AvoryOS</span>
+      </a>
 
-      <nav id="nav">
-        <a href="#about">About</a>
+      <nav aria-label="Primary Navigation">
+        <a href="index.html" class="active">Home</a>
         <a href="#screenshots">Screenshots</a>
         <a href="#features">Features</a>
-        <a href="#hardware">Drivers &amp; Hardware</a>
         <a href="#userland">Userland</a>
         <a href="#building">Building</a>
-        <a href="https://github.com/Hidotu-Labs/AvoryOS" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="kernel-docs.html">Docs</a>
+        <a href="https://github.com/Hidotu-Labs/AvoryOS">GitHub</a>
+        <button id="theme-toggle" type="button" aria-label="Toggle theme">Dark/Light</button>
       </nav>
-
-      <button id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">◐</button>
     </div>
-  </div>
+  </header>
 
-  <!-- Page Layout Wrapper -->
-  <div id="wrapper">
+  <main>
+    <h1>AvoryOS</h1>
+    <p class="lead">An open-source hobby operating system with an x86_64 desktop and an experimental AArch64 port.</p>
+    <p>AvoryOS combines a monolithic kernel, selected Linux-compatible syscalls, a glibc-based userland provisioned from Arch packages with Axon, native IPv4 and IPv6 networking, and a LinuxKPI layer for imported drivers.</p>
 
-    <!-- Main Content Column -->
-    <main class="main-column">
+    <div class="info-box">
+      <strong>Quick Links</strong>
+      <ul>
+        <li><a href="kernel-docs.html">Documentation</a> &mdash; Architecture, kernel subsystems, userland, and build workflows.</li>
+        <li><a href="https://github.com/Hidotu-Labs/AvoryOS">Source Code</a> &bull; <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/index.md">Upstream Documentation</a></li>
+        <li><a href="https://github.com/Hidotu-Labs/AvoryOS/releases">Releases</a> &bull; <a href="https://github.com/Hidotu-Labs/AvoryOS/issues">Issue Tracker</a> &bull; <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/LICENSE">GPL-2.0 License</a></li>
+      </ul>
+    </div>
 
-      <section id="about">
-        <h1>AvoryOS</h1>
-        <p class="tagline">An open-source monolithic hobby operating system kernel for the <code>x86_64</code> architecture.</p>
+    <h2 id="screenshots">Screenshots</h2>
+    <p>Captures from recent builds running in QEMU with KVM acceleration:</p>
 
-        <p>
-          AvoryOS is built from scratch in C and Assembly. It features a Linux-compatible system call interface,
-          POSIX userland compatibility, dual musl and glibc runtimes, native in-kernel IPv4 &amp; IPv6 networking,
-          and a LinuxKPI compatibility layer for upstream graphics drivers.
-        </p>
-
-        <p>
-          The system boots using the <strong>Limine</strong> bootloader protocol (UEFI &amp; BIOS),
-          supports both 4-level and 5-level paging, and runs desktop environments including
-          KDE Plasma 6, XFCE4, and IceWM inside QEMU and on real hardware.
-        </p>
-
-        <div class="quick-links">
-          <a href="https://github.com/Hidotu-Labs/AvoryOS" class="link-btn primary" target="_blank" rel="noopener">GitHub Repository</a>
-          <a href="https://github.com/Hidotu-Labs/AvoryOS/tree/Rewrite" class="link-btn" target="_blank" rel="noopener">Rewrite Branch</a>
-          <a href="#building" class="link-btn">Build Instructions</a>
-        </div>
-      </section>
-
-      <hr />
-
-      <section id="screenshots">
-        <h2>Screenshots</h2>
-        <p>Captures from recent builds running in QEMU with KVM acceleration:</p>
-
-        <div class="screenshot-gallery">
-          
-          <figure class="screenshot-item">
-            <a href="assets/showcase.png" target="_blank" title="View full image">
-              <img src="assets/showcase.png" alt="AvoryOS running KDE Plasma 6" loading="lazy" />
-            </a>
-            <figcaption>
-              <strong>KDE Plasma 6 on AvoryOS</strong> &mdash; Welcome Center, Konqi mascot, and application menu.
-            </figcaption>
-          </figure>
-
-          <figure class="screenshot-item">
-            <a href="assets/showcase2.png" target="_blank" title="View full image">
-              <img src="assets/showcase2.png" alt="AvoryOS 2.5.0 Beta running XFCE and Minecraft 1.16.5" loading="lazy" />
-            </a>
-            <figcaption>
-              <strong>AvoryOS 2.5.0 Beta</strong> &mdash; XFCE 4.18 desktop running Minecraft Java Edition 1.16.5 via OpenJDK 17 and LWJGL.
-            </figcaption>
-          </figure>
-
-        </div>
-      </section>
-
-      <hr />
-
-      <section id="features">
-        <h2>Kernel Highlights</h2>
-
-        <h3>Core &amp; Memory Subsystem</h3>
-        <ul>
-          <li><strong>Architecture:</strong> 64-bit higher-half kernel booted via the Limine protocol.</li>
-          <li><strong>PMM:</strong> Physical Memory Manager with per-CPU page caches and NUMA/node awareness.</li>
-          <li><strong>VMM:</strong> Virtual Memory Manager with 4-level paging, PCID hardware tagging, hugepages, copy-on-write (COW), demand paging, and batched TLB shootdowns.</li>
-          <li><strong>Scheduler:</strong> Preemptive SMP scheduler with multi-core APIC/IPI support, POSIX threads, futexes (with priority inheritance), and signals.</li>
-          <li><strong>Syscall Engine:</strong> Fast syscall handling (<code>syscall</code>/<code>sysret</code>), user access optimizations (<code>fast_copy_user</code>), and vDSO page.</li>
-        </ul>
-
-        <h3>Virtual Filesystem (VFS)</h3>
-        <ul>
-          <li>VFS with page cache and dentry cache.</li>
-          <li><strong>EXT4 &amp; EXT2:</strong> Native read/write support.</li>
-          <li><strong>FAT32:</strong> Support for EFI partitions and USB storage.</li>
-          <li><strong>Pseudo-filesystems:</strong> RamFS, TmpFS, DevTmpFS, ProcFS (<code>/proc</code>), and SysFS (<code>/sys</code>).</li>
-        </ul>
-
-        <h3>Networking (IPv4 &amp; IPv6)</h3>
-        <ul>
-          <li>In-kernel network core with a dedicated asynchronous worker thread.</li>
-          <li>Dual-stack <strong>IPv4 and IPv6</strong> support with Neighbor Discovery (NDP), ICMPv6, and SLAAC autoconfiguration.</li>
-          <li>BSD socket API layer (<code>AF_INET</code> and <code>AF_INET6</code> UDP/TCP sockets).</li>
-          <li>Realtek RTL8139 NIC driver with SysFS device registration.</li>
-        </ul>
-      </section>
-
-      <hr />
-
-      <section id="hardware">
-        <h2>Hardware &amp; Driver Support</h2>
-
-        <h3>Storage &amp; Partitioning</h3>
-        <ul>
-          <li><strong>NVMe:</strong> PCIe Gen3/Gen4/Gen5 driver with namespace discovery and command queueing.</li>
-          <li><strong>GPT:</strong> Full GUID Partition Table partitioning support alongside legacy MBR.</li>
-          <li><strong>SATA / IDE:</strong> AHCI (SATA) and legacy IDE/ATA controllers.</li>
-          <li><strong>Ramdisk:</strong> Limine module embedded ramdisk boot.</li>
-        </ul>
-
-        <h3>Graphics &amp; LinuxKPI</h3>
-        <ul>
-          <li><strong>Native ascentdrm:</strong> Framebuffer and VirtIO-GPU DRM backend with hardware cursor management.</li>
-          <li><strong>LinuxKPI Subsystem:</strong> Compatibility layer designed to run unmodified upstream Linux kernel drivers (PCIe VFIO passthrough, DRM/TTM/dma-buf).</li>
-          <li><strong>AMDGPU:</strong> Hardware bring-up and mode-setting pipeline (experimental/WIP).</li>
-          <li><strong>Mesa Acceleration:</strong> llvmpipe / pixman software rasterizers and Gallium drivers.</li>
-        </ul>
-
-        <h3>Audio &amp; Input</h3>
-        <ul>
-          <li><strong>Audio:</strong> Intel High Definition Audio (HDA), AC'97, and Sound Blaster 16 (<code>/dev/dsp</code>).</li>
-          <li><strong>Evdev Layer:</strong> Unified input subsystem for PS/2 keyboards/mice and USB HID devices.</li>
-          <li><strong>USB Controllers:</strong> xHCI, EHCI, OHCI, and UHCI.</li>
-        </ul>
-      </section>
-
-      <hr />
-
-      <section id="userland">
-        <h2>Userland Ecosystem</h2>
-
-        <p>AvoryOS combines custom software with standard Linux userland packages through Alpine Linux integration and dual C runtimes:</p>
-
-        <div class="userland-table-wrapper">
-          <table class="spec-table">
-            <thead>
-              <tr>
-                <th>Category</th>
-                <th>Software &amp; Packages</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Toolchains</strong></td>
-                <td>GCC, G++, GNU Binutils, Make, Tiny C Compiler (TCC), musl libc, GNU glibc</td>
-              </tr>
-              <tr>
-                <td><strong>Desktops</strong></td>
-                <td>KDE Plasma 6, XFCE 4.18, IceWM, AetherDE (AetherWM, Dock &amp; Panel), Weston (Wayland), Xorg Server</td>
-              </tr>
-              <tr>
-                <td><strong>Games</strong></td>
-                <td>Minecraft Java Edition 1.16.5 (OpenJDK 17 + LWJGL), Mocktail (Roblox), Yamagi Quake II, DOOM, ClassiCube, Butterscotch</td>
-              </tr>
-              <tr>
-                <td><strong>Applications</strong></td>
-                <td>Mozilla Firefox, VLC media player, GNU Coreutils, Bash 5.3, cmus, fastfetch, kilo editor, Kria</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <hr />
-
-      <section id="building">
-        <h2>Building from Source</h2>
-        <p>Building requires a 64-bit Linux host (Ubuntu/Debian, Arch, Fedora, etc.).</p>
-
-        <h3>1. Install Dependencies</h3>
-        <pre><code>sudo apt install make gcc nasm git curl xorriso \
-    qemu-system-x86_64 e2fsprogs bison flex util-linux parted</code></pre>
-
-        <h3>2. Clone &amp; Bootstrap</h3>
-        <pre><code>git clone -b Rewrite https://github.com/Hidotu-Labs/AvoryOS.git
-cd AvoryOS
-./bootstrap.sh</code></pre>
-
-        <h3>3. Setup Alpine Userland</h3>
-        <pre><code>./scripts/setup-alpine.sh</code></pre>
-
-        <h3>4. Compile Kernel &amp; Disk Image</h3>
-        <pre><code>make</code></pre>
-
-        <h3>5. Run in QEMU</h3>
-        <p>Launch with KVM acceleration, NVMe root disk, and VirtIO graphics:</p>
-        <pre><code>make run</code></pre>
-        <p>Or run with software TCG emulation if KVM is unavailable:</p>
-        <pre><code>make run-tcg</code></pre>
-      </section>
-
-    </main>
-
-    <!-- Sidebar Column -->
-    <aside class="sidebar">
-
-      <div class="box">
-        <h3>Project</h3>
-        <ul class="clean-list">
-          <li><a href="https://github.com/Hidotu-Labs/AvoryOS">Source Code (GitHub)</a></li>
-          <li><a href="https://github.com/Hidotu-Labs/AvoryOS/tree/Rewrite">Rewrite Branch</a></li>
-          <li><a href="https://github.com/Hidotu-Labs/AvoryOS/releases">Releases</a></li>
-          <li><a href="https://github.com/Hidotu-Labs/AvoryOS/issues">Issue Tracker</a></li>
-          <li><a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/SECURITY.md">Security Policy</a></li>
-        </ul>
-      </div>
-
-      <div class="box">
-        <h3>Quick Specs</h3>
-        <table class="specs-mini">
-          <tr>
-            <td>Target</td>
-            <td><code>x86_64</code></td>
-          </tr>
-          <tr>
-            <td>Kernel</td>
-            <td>Monolithic (Higher-half)</td>
-          </tr>
-          <tr>
-            <td>Boot</td>
-            <td>Limine (BIOS &amp; UEFI)</td>
-          </tr>
-          <tr>
-            <td>Languages</td>
-            <td>C, Assembly</td>
-          </tr>
-          <tr>
-            <td>Filesystems</td>
-            <td>EXT4, EXT2, FAT32</td>
-          </tr>
-          <tr>
-            <td>Network</td>
-            <td>Dual IPv4 / IPv6</td>
-          </tr>
-          <tr>
-            <td>License</td>
-            <td>GPL v3</td>
-          </tr>
-        </table>
-      </div>
-
-      <div class="box">
-        <h3>Artwork</h3>
-        <a href="assets/room.png" target="_blank" class="art-link">
-          <img src="assets/room.png" alt="Ascent Rise Above emblem" class="sidebar-thumb" />
+    <div class="screenshots">
+      <figure>
+        <a href="assets/showcase.png">
+          <img src="assets/showcase.png" alt="AvoryOS running KDE Plasma 6" loading="lazy" />
         </a>
-        <p class="sidebar-caption">Ascent &mdash; Official project emblem &amp; wallpaper.</p>
-      </div>
+        <figcaption><strong>KDE Plasma 6 on AvoryOS</strong> &mdash; Welcome Center, Konqi mascot, and application menu.</figcaption>
+      </figure>
 
-      <div class="box">
-        <h3>Repository Branches</h3>
-        <ul class="clean-list">
-          <li><strong>Rewrite</strong> (Active development)</li>
-          <li><strong>main</strong> (Old)</li>
-        </ul>
-      </div>
+      <figure>
+        <a href="assets/showcase2.png">
+          <img src="assets/showcase2.png" alt="AvoryOS 2.5.0 Beta running XFCE and Minecraft 1.16.5" loading="lazy" />
+        </a>
+        <figcaption><strong>AvoryOS 2.5.0 Beta</strong> &mdash; XFCE 4.18 desktop running Minecraft Java Edition 1.16.5 via OpenJDK 17 and LWJGL.</figcaption>
+      </figure>
+    </div>
 
-    </aside>
+    <h2 id="features">Kernel &amp; Driver Highlights</h2>
+    <p>See the <a href="kernel-docs.html">Documentation</a> for detailed subsystem notes.</p>
 
-  </div>
+    <ul>
+      <li>SMP scheduling, virtual memory, and a virtual filesystem with native ext4, ext2, FAT32, and exFAT drivers.</li>
+      <li>Storage through NVMe, AHCI, IDE, and ramdisk devices.</li>
+      <li>VirtIO-GPU and LinuxKPI support for imported DRM drivers. AMDGPU and Nouveau support is under development.</li>
+      <li>Dual-stack IPv4 and IPv6 networking, USB input and mass storage, and Intel HDA, AC'97, SB16, and USB audio.</li>
+    </ul>
 
-  <!-- Footer -->
-  <footer id="footer">
+    <h2 id="userland">Userland Ecosystem</h2>
+    <p>The regular image uses the Axon-provisioned glibc root filesystem and includes desktop sessions such as KDE Plasma, Cinnamon, XFCE, IceWM, and Weston. The minimal image has its own smaller package list and XFCE/Xorg desktop.</p>
+
+    <h2 id="building">Building from Source</h2>
+    <p>Follow the <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/getting-started/building.md">upstream build guide</a> to install the Linux host dependencies, NASM, and Rust targets.</p>
+    <pre><code>git clone https://github.com/Hidotu-Labs/AvoryOS.git
+cd AvoryOS
+./bootstrap.sh
+make
+make run</code></pre>
+    <p>Use <code>make run-tcg</code> for software emulation. See <a href="docs-userland-build.html">Userland &amp; Build</a> for the minimal image and experimental AArch64 console.</p>
+  </main>
+
+  <footer>
     <div class="footer-inner">
-      <p>AvoryOS is an open-source hobby operating system kernel.</p>
-      <p>
+      <span>AvoryOS &mdash; Hidotu-Labs &bull; Licensed under GPL-2.0</span>
+      <span>
+        <a href="kernel-docs.html">Docs</a> &bull;
         <a href="https://github.com/Hidotu-Labs/AvoryOS">GitHub</a> &bull;
-        <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/LICENSE">GPL v3 License</a> &bull;
-        <a href="#top-bar">Back to top ↑</a>
-      </p>
+        <a href="assets/room.png">Ascent Artwork</a>
+      </span>
     </div>
   </footer>
 
@@ -302,10 +100,9 @@ cd AvoryOS
     (function() {
       var btn = document.getElementById('theme-toggle');
       var stored = localStorage.getItem('avory_theme');
-      if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      if (stored === 'dark') {
         document.body.classList.add('dark');
       }
-
       btn.addEventListener('click', function() {
         document.body.classList.toggle('dark');
         localStorage.setItem('avory_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
@@ -315,4 +112,3 @@ cd AvoryOS
 
 </body>
 </html>
-

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="AvoryOS Documentation — SMP preemptive scheduler, POSIX threads, futexes, syscall/sysret, vDSO, and KVM/AMD-V virtualization." />
+  <title>Kernel Docs: Scheduler &amp; Syscalls — AvoryOS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="AvoryOS" />
+        <span>AvoryOS</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#screenshots">Screenshots</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#userland">Userland</a>
+        <a href="index.html#building">Building</a>
+        <a href="kernel-docs.html" class="active">Docs</a>
+        <a href="https://github.com/Hidotu-Labs/AvoryOS">GitHub</a>
+        <button id="theme-toggle" type="button" aria-label="Toggle theme">Dark/Light</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="doc-subnav" aria-label="Documentation Pages">
+      <a href="kernel-docs.html">1. Overview &amp; Layout</a>
+      <a href="docs-boot-memory.html">2. Boot &amp; Memory</a>
+      <a href="docs-scheduler-syscalls.html" class="active">3. Scheduler, Syscalls &amp; QEMU</a>
+      <a href="docs-vfs-storage.html">4. VFS &amp; Storage</a>
+      <a href="docs-graphics-net.html">5. Graphics &amp; Net</a>
+      <a href="docs-userland-build.html">6. Userland &amp; Build</a>
+    </div>
+
+    <h1>Scheduler, Syscalls &amp; QEMU</h1>
+    <p class="lead">x86_64 scheduling, Linux-oriented syscall compatibility, and guest launch profiles.</p>
+
+    <h2>SMP Scheduling</h2>
+    <p>The scheduler uses per-CPU run queues and EEVDF scheduling entities. It handles wakeups, timer deadlines, rescheduling IPIs, and process reaping. Procfs exposes runtime accounting. APIC initialization uses information supplied by ACPI, with a legacy interrupt path available when APIC hardware is unavailable.</p>
+
+    <h2>Syscall Compatibility</h2>
+    <p>The x86_64 entry stub saves user state and dispatches through registered handlers. Unregistered syscall numbers return <code>ENOSYS</code>. Implemented interfaces include process lifecycle, file descriptors, memory mappings, signals, futexes, timers, epoll, sockets, and selected namespace and compatibility calls.</p>
+    <p>Use <code>make -C kernel SYSCALL_LOG=1</code> to trace every process in a prepared kernel tree. The values <code>browser</code> and <code>sddm</code> limit tracing to selected process trees.</p>
+
+    <h2>Running as a QEMU Guest</h2>
+    <p><code>make run</code> uses host KVM acceleration and starts AvoryOS with OVMF, Q35, an NVMe root disk, and VirtIO graphics. <code>make run-tcg</code> runs with software emulation. VFIO passthrough is a specialized development workflow for attaching a host PCI device to the guest.</p>
+    <p>See <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/kernel/memory-smp-and-scheduling.md">scheduler internals</a>, <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/kernel/processes-syscalls-and-compatibility.md">syscall compatibility</a>, and <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/virtualization/qemu-and-vfio.md">QEMU and VFIO</a>.</p>
+
+    <div class="pager">
+      <a href="docs-boot-memory.html">← Previous: 2. Boot &amp; Memory Management</a>
+      <a href="docs-vfs-storage.html">Next: 4. VFS, Filesystems &amp; Storage →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>AvoryOS Documentation &mdash; Hidotu-Labs &bull; GPL-2.0</span>
+      <span><a href="index.html">Home</a> &bull; <a href="https://github.com/Hidotu-Labs/AvoryOS">GitHub</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var btn = document.getElementById('theme-toggle');
+      if (localStorage.getItem('avory_theme') === 'dark') document.body.classList.add('dark');
+      btn.addEventListener('click', function() {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('avory_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+      });
+    })();
+  </script>
+
+</body>
+</html>

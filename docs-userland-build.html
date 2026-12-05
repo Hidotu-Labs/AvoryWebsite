@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="AvoryOS Documentation — glibc userland, Arch rootfs, Axon package manager, and Makefile QEMU build targets." />
+  <title>Userland &amp; Build | AvoryOS Documentation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="AvoryOS" />
+        <span>AvoryOS</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#screenshots">Screenshots</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#userland">Userland</a>
+        <a href="index.html#building">Building</a>
+        <a href="kernel-docs.html" class="active">Docs</a>
+        <a href="https://github.com/Hidotu-Labs/AvoryOS">GitHub</a>
+        <button id="theme-toggle" type="button" aria-label="Toggle theme">Dark/Light</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="doc-subnav" aria-label="Documentation Pages">
+      <a href="kernel-docs.html">1. Overview &amp; Layout</a>
+      <a href="docs-boot-memory.html">2. Boot &amp; Memory</a>
+      <a href="docs-scheduler-syscalls.html">3. Scheduler, Syscalls &amp; QEMU</a>
+      <a href="docs-vfs-storage.html">4. VFS &amp; Storage</a>
+      <a href="docs-graphics-net.html">5. Graphics &amp; Net</a>
+      <a href="docs-userland-build.html" class="active">6. Userland &amp; Build</a>
+    </div>
+
+    <h1>Userland &amp; Build</h1>
+    <p class="lead">Build the x86_64 desktop image or try the experimental AArch64 QEMU console.</p>
+
+    <h2>Root Filesystem and Services</h2>
+    <p>Axon provisions the regular glibc-based desktop root at <code>build/arch/rootfs</code> using Arch packages. The independent minimal profile has a smaller package set and an XFCE/Xorg desktop. The standard image starts BusyBox init and uses <code>/etc/init.d/rcS</code> to mount pseudo-filesystems and start services. The experimental systemd entry uses its own startup path.</p>
+
+    <h2>Build and Run on x86_64</h2>
+    <p>Use a Linux host. Follow the <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/getting-started/building.md">build guide for host packages</a> and install NASM 3.02 or newer plus the Rust targets <code>x86_64-unknown-none</code> and <code>x86_64-unknown-linux-musl</code>.</p>
+    <pre><code>git clone https://github.com/Hidotu-Labs/AvoryOS.git
+cd AvoryOS
+./bootstrap.sh
+make
+make run</code></pre>
+    <p>The default build prepares the rootfs, kernel, <code>avoryos-x86_64.iso</code>, <code>disk.img</code>, OVMF, and the selected Nouveau firmware profile. Use <code>make run-tcg</code> for software emulation, or <code>make minimal-iso</code> followed by <code>make run-minimal</code> for the smaller image.</p>
+
+    <h2>Experimental AArch64 Console</h2>
+    <p>The AArch64 runner uses QEMU TCG and boots a native Bash console with BusyBox <code>ls</code> and Fastfetch. Type <code>exit</code> to shut down.</p>
+    <pre><code>make run-arm64 AARCH64_CPUS=4</code></pre>
+    <p>See the <a href="https://github.com/Hidotu-Labs/AvoryOS#aarch64-early-boot">AArch64 commands and requirements</a>, the <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/arm64-p0-baseline.md">tested arm64 baseline</a>, and the <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/userland/rootfs-packages-and-services.md">rootfs and services guide</a>.</p>
+
+    <div class="pager">
+      <a href="docs-graphics-net.html">← Previous: 5. Graphics, LinuxKPI, Networking &amp; I/O</a>
+      <a href="kernel-docs.html">Back to 1. Overview &amp; Layout</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>AvoryOS Documentation &mdash; Hidotu-Labs &bull; GPL-2.0</span>
+      <span><a href="index.html">Home</a> &bull; <a href="https://github.com/Hidotu-Labs/AvoryOS">GitHub</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var btn = document.getElementById('theme-toggle');
+      if (localStorage.getItem('avory_theme') === 'dark') document.body.classList.add('dark');
+      btn.addEventListener('click', function() {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('avory_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+      });
+    })();
+  </script>
+
+</body>
+</html>
