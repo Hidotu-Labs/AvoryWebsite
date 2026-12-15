@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="AvoryOS Documentation — glibc userland, Arch rootfs, Axon package manager, and Makefile QEMU build targets." />
+  <title>Userland &amp; Build | AvoryOS Documentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../lander.css" />
+</head>
+<body class="docs">
+
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <a class="brand" href="../index.html" aria-label="Hidotu Labs — home">
+        <img class="brand-mark" src="../assets/hidotu-mark.png" alt="" />
+        <span>Hidotu Labs</span>
+      </a>
+      <nav class="docs-primary-nav" aria-label="Primary">
+        <a href="../index.html#approach">Research</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="kernel-docs.html" aria-current="page">Docs</a>
+        <a class="docs-github" href="https://github.com/Hidotu-Labs">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="docs-main">
+    <div class="doc-subnav" aria-label="Documentation Pages">
+      <a href="kernel-docs.html">1. Overview &amp; Layout</a>
+      <a href="docs-boot-memory.html">2. Boot &amp; Memory</a>
+      <a href="docs-scheduler-syscalls.html">3. Scheduler, Syscalls &amp; QEMU</a>
+      <a href="docs-vfs-storage.html">4. VFS &amp; Storage</a>
+      <a href="docs-graphics-net.html">5. Graphics &amp; Net</a>
+      <a href="docs-userland-build.html" class="active">6. Userland &amp; Build</a>
+    </div>
+
+    <h1>Userland &amp; Build</h1>
+    <p class="lead">Build the x86_64 desktop image or try the experimental AArch64 QEMU console.</p>
+
+    <h2>Root Filesystem and Services</h2>
+    <p>Axon provisions the regular glibc-based desktop root at <code>build/arch/rootfs</code> from Arch packages. The minimal profile is a separate rootfs build with its own package list and XFCE/Xorg setup, not a toggle on the regular image. The default boot entry starts BusyBox init using <code>/etc/init.d/rcS</code>. Services such as NetworkManager, systemd-resolved, and PipeWire may run under that init; their names do not mean systemd is PID 1. The regular image also has a separate experimental systemd entry.</p>
+
+    <h2>Build and Run on x86_64</h2>
+    <p>Use a Linux host. Follow the <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/getting-started/building.md">build guide for host packages</a> and install NASM 3.02 or newer plus the Rust targets <code>x86_64-unknown-none</code> and <code>x86_64-unknown-linux-musl</code>.</p>
+    <pre><code>git clone https://github.com/Hidotu-Labs/AvoryOS.git
+cd AvoryOS
+./bootstrap.sh
+make
+make run</code></pre>
+    <p>The top-level default build is a full image workflow, not just a kernel compile: it prepares the rootfs and managed dependencies, kernel, <code>avoryos-x86_64.iso</code>, <code>disk.img</code>, OVMF, and the configured Nouveau firmware profile. The initial bootstrap/build needs network access and can take time. Use <code>make run-tcg</code> for software emulation, or <code>make minimal-iso</code> followed by <code>make run-minimal</code> for the independently built minimal image.</p>
+
+    <h2>Experimental AArch64 Console</h2>
+    <p>The experimental AArch64 port targets QEMU <code>virt</code> under TCG. It provides limited SMP, ELF loading, shell, storage, and networking workflows; early ext4 support is limited and this is not the x86_64 desktop product build.</p>
+    <pre><code>make ARCH=aarch64 run-minimal
+  make ARCH=aarch64 run-shell
+  make ARCH=aarch64 run-root</code></pre>
+    <p>See the <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/arm64-p0-baseline.md">tested AArch64 baseline</a>, the <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/userland/rootfs-packages-and-services.md">rootfs and services guide</a>, and the <a href="https://github.com/Hidotu-Labs/AvoryOS/tree/Rewrite/scripts/aarch64">AArch64 build scripts</a>.</p>
+
+    <div class="pager">
+      <a href="docs-graphics-net.html">← Previous: 5. Graphics, LinuxKPI, Networking &amp; I/O</a>
+      <a href="kernel-docs.html">Back to 1. Overview &amp; Layout</a>
+    </div>
+  </main>
+
+  <footer class="docs-footer">
+    <div class="docs-footer-inner">
+      <span>AvoryOS Documentation · GPL-2.0</span>
+      <span><a href="../index.html">Hidotu Labs</a> <span aria-hidden="true">·</span> <a href="https://github.com/Hidotu-Labs/AvoryOS">AvoryOS on GitHub ↗</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="AvoryOS Documentation — ascentdrm, LinuxKPI, AMDGPU, Nouveau, IPv4/IPv6 networking, audio, Evdev, and USB controllers." />
+  <title>Kernel Docs: Graphics, Net &amp; I/O — AvoryOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../lander.css" />
+</head>
+<body class="docs">
+
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <a class="brand" href="../index.html" aria-label="Hidotu Labs — home">
+        <img class="brand-mark" src="../assets/hidotu-mark.png" alt="" />
+        <span>Hidotu Labs</span>
+      </a>
+      <nav class="docs-primary-nav" aria-label="Primary">
+        <a href="../index.html#approach">Research</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="kernel-docs.html" aria-current="page">Docs</a>
+        <a class="docs-github" href="https://github.com/Hidotu-Labs">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="docs-main">
+    <div class="doc-subnav" aria-label="Documentation Pages">
+      <a href="kernel-docs.html">1. Overview &amp; Layout</a>
+      <a href="docs-boot-memory.html">2. Boot &amp; Memory</a>
+      <a href="docs-scheduler-syscalls.html">3. Scheduler, Syscalls &amp; QEMU</a>
+      <a href="docs-vfs-storage.html">4. VFS &amp; Storage</a>
+      <a href="docs-graphics-net.html" class="active">5. Graphics &amp; Net</a>
+      <a href="docs-userland-build.html">6. Userland &amp; Build</a>
+    </div>
+
+    <h1>Graphics, LinuxKPI, Networking &amp; I/O</h1>
+    <p class="lead">Display and device support in the desktop image and QEMU.</p>
+
+    <h2>Graphics and LinuxKPI</h2>
+    <p>The kernel includes a framebuffer console, native DRM, and a VirtIO-GPU driver. The normal QEMU profile uses <code>virtio-vga-gl</code> with virgl and Venus (guest Vulkan) enabled. Set <code>RUN_VIRGL=0</code> for 2D VirtIO graphics or <code>RUN_VENUS=0</code> to keep virgl while disabling guest Vulkan. Selected AMDGPU and Nouveau sources are integrated through LinuxKPI and linked into the kernel; their specialized VFIO workflows do not guarantee support for every card, output, or reset path. The desktop can use Xorg or Wayland components depending on the image and device.</p>
+
+    <h2>Networking</h2>
+    <p>The native stack includes IPv4, IPv6, TCP, UDP, DHCP, and raw ICMP, with Internet, Unix-domain, packet, and netlink socket paths. Native wired drivers include RTL8139, e1000, and e1000e; the LinuxKPI r8169 build gate is enabled by default, while RTW88/RTW89 Wi-Fi gates are opt-in and disabled. QEMU defaults to user-mode networking with RTL8139, not a bridged host interface; use <code>RUN_NIC</code> to select emulated adapters. Kernel DHCP is opt-in with <code>kernel_dhcp=1</code>; the desktop normally configures networking in userspace. A built driver or successful service startup does not establish physical-device compatibility or end-to-end connectivity.</p>
+
+    <h2>USB and Audio</h2>
+    <p>The USB tree includes xHCI, EHCI, OHCI, and UHCI, keyboard and mouse HID, USB audio, and Bulk-Only Transport mass storage. Audio paths include Intel HDA, AC'97, SB16, and USB audio. QEMU defaults to HDA; select its USB audio device with <code>make run RUN_AUDIO=usb</code>. Controller coverage and smoke tests do not guarantee compatibility with every physical device or USB Audio Class variant.</p>
+    <p>See <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/graphics/display-desktop-and-gpu-support.md">display and GPU support</a>, <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/graphics/linuxkpi-driver-development.md">LinuxKPI development</a>, <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/kernel/networking.md">networking</a>, and <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/kernel/usb-and-audio.md">USB and audio</a>.</p>
+
+    <div class="pager">
+      <a href="docs-vfs-storage.html">← Previous: 4. VFS, Filesystems &amp; Storage</a>
+      <a href="docs-userland-build.html">Next: 6. Userland &amp; Build →</a>
+    </div>
+  </main>
+
+  <footer class="docs-footer">
+    <div class="docs-footer-inner">
+      <span>AvoryOS Documentation · GPL-2.0</span>
+      <span><a href="../index.html">Hidotu Labs</a> <span aria-hidden="true">·</span> <a href="https://github.com/Hidotu-Labs/AvoryOS">AvoryOS on GitHub ↗</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="AvoryOS Documentation — Virtual Filesystem (VFS), EXT4, EXT2, FAT32, exFAT, NVMe, AHCI, IDE, and GPT/MBR partitioning." />
+  <title>Kernel Docs: VFS &amp; Storage — AvoryOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../lander.css" />
+</head>
+<body class="docs">
+
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <a class="brand" href="../index.html" aria-label="Hidotu Labs — home">
+        <img class="brand-mark" src="../assets/hidotu-mark.png" alt="" />
+        <span>Hidotu Labs</span>
+      </a>
+      <nav class="docs-primary-nav" aria-label="Primary">
+        <a href="../index.html#approach">Research</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="kernel-docs.html" aria-current="page">Docs</a>
+        <a class="docs-github" href="https://github.com/Hidotu-Labs">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="docs-main">
+    <div class="doc-subnav" aria-label="Documentation Pages">
+      <a href="kernel-docs.html">1. Overview &amp; Layout</a>
+      <a href="docs-boot-memory.html">2. Boot &amp; Memory</a>
+      <a href="docs-scheduler-syscalls.html">3. Scheduler, Syscalls &amp; QEMU</a>
+      <a href="docs-vfs-storage.html" class="active">4. VFS &amp; Storage</a>
+      <a href="docs-graphics-net.html">5. Graphics &amp; Net</a>
+      <a href="docs-userland-build.html">6. Userland &amp; Build</a>
+    </div>
+
+    <h1>VFS, Filesystems &amp; Storage</h1>
+    <p class="lead">Virtual filesystem, block devices, and supported filesystem operations.</p>
+    <p>The VFS, page cache, mount namespaces, and pseudo-filesystems live in <code>kernel/src/fs/</code>. Native storage supports Limine ramdisk modules, NVMe, AHCI, and ATA/IDE, with GPT and MBR partition discovery; USB mass storage is a separate USB block-device path. Device probing and root-mount selection are distinct stages.</p>
+
+    <h2>Filesystems</h2>
+    <ul>
+      <li>The boot root-mount path tries ext4 and then ext2; this does not imply support for every feature of either on-disk format.</li>
+      <li>Ext3 code shares parts of the ext2 implementation, but its presence is not evidence that ext3 is a root-mount candidate.</li>
+      <li>FAT32 and exFAT have native filesystem drivers.</li>
+      <li>tmpfs, ramfs, devfs, procfs, sysfs, devpts, and cgroupfs provide in-memory or kernel-generated filesystems.</li>
+    </ul>
+
+    <h2>exFAT</h2>
+    <p>Mount a clean exFAT volume with <code>mount -t exfat /dev/&lt;device&gt; /mnt</code>. The driver supports creating, moving, and removing files and directories, resizing files, Unicode lookup, and files larger than 4 GiB. Use <code>-o ro</code> for read-only access or <code>-o overwrite</code> to limit writes to existing initialized data. TexFAT mounts are read-only.</p>
+    <p>The VFS limits individual path components to 127 UTF-8 bytes and file-backed mappings to offsets within its 32-bit page cache. After building the ISO and OVMF, run the QEMU regression with <code>python3 scripts/tests/test_exfat_read_boot.py</code>. The test requires a static musl compiler and <code>exfatprogs</code>.</p>
+    <p>See <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/kernel/vfs-storage-and-filesystems.md">VFS, storage, and filesystems</a> and <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/architecture/boot-and-init.md">root selection during boot</a>. The implementation is in the <a href="https://github.com/Hidotu-Labs/AvoryOS/tree/Rewrite/kernel/src/fs">filesystem</a> and <a href="https://github.com/Hidotu-Labs/AvoryOS/tree/Rewrite/kernel/src/drivers/storage">storage driver</a> trees.</p>
+
+    <div class="pager">
+      <a href="docs-scheduler-syscalls.html">← Previous: 3. Scheduler, Syscalls &amp; QEMU</a>
+      <a href="docs-graphics-net.html">Next: 5. Graphics, LinuxKPI, Networking &amp; I/O →</a>
+    </div>
+  </main>
+
+  <footer class="docs-footer">
+    <div class="docs-footer-inner">
+      <span>AvoryOS Documentation · GPL-2.0</span>
+      <span><a href="../index.html">Hidotu Labs</a> <span aria-hidden="true">·</span> <a href="https://github.com/Hidotu-Labs/AvoryOS">AvoryOS on GitHub ↗</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>

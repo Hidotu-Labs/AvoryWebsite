@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="AvoryOS Documentation — Boot sequence, Limine configuration, Physical Memory Manager (PMM), and Virtual Memory Manager (VMM)." />
+  <title>Kernel Docs: Boot &amp; Memory — AvoryOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../lander.css" />
+</head>
+<body class="docs">
+
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <a class="brand" href="../index.html" aria-label="Hidotu Labs — home">
+        <img class="brand-mark" src="../assets/hidotu-mark.png" alt="" />
+        <span>Hidotu Labs</span>
+      </a>
+      <nav class="docs-primary-nav" aria-label="Primary">
+        <a href="../index.html#approach">Research</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="kernel-docs.html" aria-current="page">Docs</a>
+        <a class="docs-github" href="https://github.com/Hidotu-Labs">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="docs-main">
+    <div class="doc-subnav" aria-label="Documentation Pages">
+      <a href="kernel-docs.html">1. Overview &amp; Layout</a>
+      <a href="docs-boot-memory.html" class="active">2. Boot &amp; Memory</a>
+      <a href="docs-scheduler-syscalls.html">3. Scheduler, Syscalls &amp; QEMU</a>
+      <a href="docs-vfs-storage.html">4. VFS &amp; Storage</a>
+      <a href="docs-graphics-net.html">5. Graphics &amp; Net</a>
+      <a href="docs-userland-build.html">6. Userland &amp; Build</a>
+    </div>
+
+    <h1>Boot Sequence &amp; Memory Management</h1>
+    <p class="lead">Limine handoff, root filesystem discovery, and early kernel memory setup.</p>
+
+    <h2>Boot and Init</h2>
+    <p>Limine supplies the memory map, framebuffer, ACPI tables, optional modules, and kernel command line. Early initialization establishes logging and physical memory, reads ACPI tables for NUMA information, builds virtual memory and DMA state, then switches to a kernel stack. Higher-half initialization brings up the scheduler and APs, completes ACPI and device setup, and mounts the root filesystem before starting userland. ACPI AML, SCI, GPE, and power handling are provided by the pinned uACPI dependency; <code>acpi=tables</code> skips the AML stage.</p>
+    <p>The regular ISO expects a separate root disk, while the self-contained distribution and minimal ISOs embed a disk image as a Limine module. A mountable <code>ram0</code> module is tried first: partition 1, then the whole module as a raw filesystem. Only after those paths fail does the kernel honor <code>root=</code> selectors such as <code>PARTUUID=</code>, <code>PARTLABEL=</code>, or a block-device name; automatic discovery follows. Each candidate is tried as ext4, then ext2. A valid <code>root=</code> value does not override a mountable module.</p>
+    <p>The regular and minimal Limine configurations use a five-second menu timeout. The default image path starts BusyBox init; a separate systemd entry is experimental. An explicit <code>init=</code> argument requests a different init. Use <code>boot_selftest=1</code> to enable opt-in boot self-tests.</p>
+
+    <h2>Memory Management</h2>
+    <p>The physical memory manager consumes Limine's memory map, tracks managed pages and references, and seeds buddy free lists. Bootloader-reclaimable pages are released only after active page tables and kernel ranges are protected. Per-CPU page caches come up after AP startup. NUMA discovery, page operations, shared memory, zero-page handling, deferred page-table reclamation, and zram are separate facilities within the broader memory subsystem.</p>
+    <p>The virtual memory manager switches from Limine's tables to a kernel-owned address space, manages process mappings and faults, and coordinates TLB invalidation across CPUs. PCID support is initialized when available. Heap, slab, and DMA allocation have different lifetime and addressability constraints. Boot self-tests are opt-in; a successful boot alone does not validate the full stress and benchmark suite.</p>
+    <p>See <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/architecture/boot-and-init.md">boot and init flow</a>, <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/kernel/memory-smp-and-scheduling.md">memory, SMP, and scheduling</a>, and the <a href="https://github.com/Hidotu-Labs/AvoryOS/tree/Rewrite/kernel/src/mm">memory source</a>.</p>
+
+    <div class="pager">
+      <a href="kernel-docs.html">← Previous: 1. Overview &amp; Layout</a>
+      <a href="docs-scheduler-syscalls.html">Next: 3. Scheduler, Syscalls &amp; QEMU →</a>
+    </div>
+  </main>
+
+  <footer class="docs-footer">
+    <div class="docs-footer-inner">
+      <span>AvoryOS Documentation · GPL-2.0</span>
+      <span><a href="../index.html">Hidotu Labs</a> <span aria-hidden="true">·</span> <a href="https://github.com/Hidotu-Labs/AvoryOS">AvoryOS on GitHub ↗</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>

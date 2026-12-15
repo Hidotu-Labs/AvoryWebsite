@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="AvoryOS Documentation — Overview and repository layout for the x86_64 monolithic kernel on the Rewrite branch." />
+  <title>Kernel Docs: Overview — AvoryOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../lander.css" />
+</head>
+<body class="docs">
+
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <a class="brand" href="../index.html" aria-label="Hidotu Labs — home">
+        <img class="brand-mark" src="../assets/hidotu-mark.png" alt="" />
+        <span>Hidotu Labs</span>
+      </a>
+      <nav class="docs-primary-nav" aria-label="Primary">
+        <a href="../index.html#approach">Research</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="kernel-docs.html" aria-current="page">Docs</a>
+        <a class="docs-github" href="https://github.com/Hidotu-Labs">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="docs-main">
+    <div class="doc-subnav" aria-label="Documentation Pages">
+      <a href="kernel-docs.html" class="active">1. Overview &amp; Layout</a>
+      <a href="docs-boot-memory.html">2. Boot &amp; Memory</a>
+      <a href="docs-scheduler-syscalls.html">3. Scheduler, Syscalls &amp; QEMU</a>
+      <a href="docs-vfs-storage.html">4. VFS &amp; Storage</a>
+      <a href="docs-graphics-net.html">5. Graphics &amp; Net</a>
+      <a href="docs-userland-build.html">6. Userland &amp; Build</a>
+    </div>
+
+    <h1>AvoryOS Documentation</h1>
+    <p class="lead">Architecture, kernel subsystems, userland, and build workflows for AvoryOS.</p>
+    <p>AvoryOS is an experimental x86_64 operating system with a monolithic kernel, selected Linux-compatible interfaces, native drivers and networking, and a glibc-based userland. Linux compatibility is partial, and the experimental AArch64 path is a development target rather than a general desktop build.</p>
+
+    <h2>Source Layout</h2>
+    <ul>
+      <li><code>kernel/src/</code> contains architecture setup, memory and SMP, scheduling, syscalls, VFS, networking, and native drivers.</li>
+      <li><code>kernel/linuxkpi/</code> bridges selected Linux driver APIs to AvoryOS services; the pinned upstream source subset lives in <code>kernel/linux/</code> and is linked into the kernel, not loaded as <code>.ko</code> modules.</li>
+      <li><code>kernel/rust/</code> contains Rust components used by selected networking, storage, ELF, filesystem, and USB paths. uACPI supplies ACPI support from the pinned <code>kernel/uacpi/</code> dependency.</li>
+      <li><code>userland/</code>, <code>initrd/</code>, and <code>config/</code> contain guest programs, boot scripts, and image configuration.</li>
+      <li><code>scripts/</code> and <code>GNUmakefile</code> handle dependencies, Axon-based rootfs provisioning, image builds, and QEMU workflows.</li>
+    </ul>
+
+    <h2>Kernel and Compatibility</h2>
+    <p>The default scheduler backend is PULSE, selected by <code>SCHED_POLICY_BACKEND=pulse</code>; EEVDF remains available with <code>SCHED_POLICY_BACKEND=eevfd</code>. LinuxKPI is a project-specific compatibility layer, not a complete Linux kernel API or module ABI. A source file or build gate indicates implementation work, not validated support for every device or workload.</p>
+
+    <h2>Website Chapters</h2>
+    <ul>
+      <li><a href="docs-boot-memory.html">Boot &amp; Memory Management</a></li>
+      <li><a href="docs-scheduler-syscalls.html">Scheduler, Syscalls &amp; QEMU</a></li>
+      <li><a href="docs-vfs-storage.html">VFS, Filesystems &amp; Storage</a></li>
+      <li><a href="docs-graphics-net.html">Graphics, Networking &amp; I/O</a></li>
+      <li><a href="docs-userland-build.html">Userland &amp; Build</a></li>
+    </ul>
+
+    <h2>Upstream Guides</h2>
+    <p>See the <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/index.md">GitHub documentation index</a> for the complete guide list, including <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/architecture/system-overview.md">system architecture</a>, <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/installation/images-and-installer.md">images and installation</a>, <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/development/testing-diagnostics-and-benchmarks.md">testing and benchmarks</a>, <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/support/hardware-support-and-limitations.md">hardware support</a>, and <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/troubleshooting.md">troubleshooting</a>. Source entry points: <a href="https://github.com/Hidotu-Labs/AvoryOS/tree/Rewrite/kernel/src">kernel source</a>, <a href="https://github.com/Hidotu-Labs/AvoryOS/tree/Rewrite/kernel/linuxkpi">LinuxKPI</a>, and <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/kernel/GNUmakefile">kernel build configuration</a>.</p>
+
+    <div class="pager">
+      <a href="docs-boot-memory.html">Next: 2. Boot &amp; Memory Management →</a>
+    </div>
+  </main>
+
+  <footer class="docs-footer">
+    <div class="docs-footer-inner">
+      <span>AvoryOS Documentation · GPL-2.0</span>
+      <span><a href="../index.html">Hidotu Labs</a> <span aria-hidden="true">·</span> <a href="https://github.com/Hidotu-Labs/AvoryOS">AvoryOS on GitHub ↗</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>

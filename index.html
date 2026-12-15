@@ -3,110 +3,334 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="AvoryOS — An open-source, 64-bit monolithic operating system kernel for x86_64 written in C and Assembly." />
-  <title>AvoryOS</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="Hidotu Labs is an independent software group building operating systems, decompilers and developer tools from first principles." />
+  <title>Hidotu Labs — Systems, built from first principles</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="lander.css" />
 </head>
-<body>
+<body class="home">
 
-  <header>
-    <div class="header-inner">
-      <a href="index.html" class="brand">
-        <img src="assets/logo.png" alt="AvoryOS" />
-        <span>AvoryOS</span>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-bar">
+      <a class="brand" href="index.html" aria-label="Hidotu Labs — home">
+        <img class="brand-mark" src="assets/hidotu-mark.png" alt="" />
+        <span>Hidotu Labs</span>
       </a>
 
-      <nav aria-label="Primary Navigation">
-        <a href="index.html" class="active">Home</a>
-        <a href="#screenshots">Screenshots</a>
-        <a href="#features">Features</a>
-        <a href="#userland">Userland</a>
-        <a href="#building">Building</a>
-        <a href="kernel-docs.html">Docs</a>
-        <a href="https://github.com/Hidotu-Labs/AvoryOS">GitHub</a>
-        <button id="theme-toggle" type="button" aria-label="Toggle theme">Dark/Light</button>
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="#approach">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="docs/kernel-docs.html">Docs</a>
+        <a class="nav-cta" href="https://github.com/Hidotu-Labs">
+          GitHub
+          <span class="nav-cta-icon" aria-hidden="true">↗</span>
+        </a>
       </nav>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
     </div>
   </header>
 
-  <main>
-    <h1>AvoryOS</h1>
-    <p class="lead">An open-source hobby operating system with an x86_64 desktop and an experimental AArch64 port.</p>
-    <p>AvoryOS combines a monolithic kernel, selected Linux-compatible syscalls, a glibc-based userland provisioned from Arch packages with Axon, native IPv4 and IPv6 networking, and a LinuxKPI layer for imported drivers.</p>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Mobile">
+      <a href="#approach">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#mission">Mission</a>
+      <a href="docs/kernel-docs.html">Docs</a>
+      <a href="https://github.com/Hidotu-Labs">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+    <p class="mobile-menu-foot">Independent software group · Türkiye</p>
+  </div>
 
-    <div class="info-box">
-      <strong>Quick Links</strong>
-      <ul>
-        <li><a href="kernel-docs.html">Documentation</a> &mdash; Architecture, kernel subsystems, userland, and build workflows.</li>
-        <li><a href="https://github.com/Hidotu-Labs/AvoryOS">Source Code</a> &bull; <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/index.md">Upstream Documentation</a></li>
-        <li><a href="https://github.com/Hidotu-Labs/AvoryOS/releases">Releases</a> &bull; <a href="https://github.com/Hidotu-Labs/AvoryOS/issues">Issue Tracker</a> &bull; <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/LICENSE">GPL-2.0 License</a></li>
-      </ul>
-    </div>
+  <main id="main">
 
-    <h2 id="screenshots">Screenshots</h2>
-    <p>Captures from recent builds running in QEMU with KVM acceleration:</p>
+    <!-- Hero -->
+    <section class="hero-pin" id="top">
+      <div class="hero-stage">
+        <div class="rail rail--left" aria-hidden="true"></div>
+        <div class="rail rail--right" aria-hidden="true"></div>
+        <div class="hero-glow" aria-hidden="true"></div>
 
-    <div class="screenshots">
-      <figure>
-        <a href="assets/showcase.png">
-          <img src="assets/showcase.png" alt="AvoryOS running KDE Plasma 6" loading="lazy" />
-        </a>
-        <figcaption><strong>KDE Plasma 6 on AvoryOS</strong> &mdash; Welcome Center, Konqi mascot, and application menu.</figcaption>
-      </figure>
+        <div class="hero-content">
+          <h1>Systems, built from first principles.</h1>
+          <p class="hero-sub">Operating systems, decompilers and developer tools.</p>
+        </div>
 
-      <figure>
-        <a href="assets/showcase2.png">
-          <img src="assets/showcase2.png" alt="AvoryOS 2.5.0 Beta running XFCE and Minecraft 1.16.5" loading="lazy" />
-        </a>
-        <figcaption><strong>AvoryOS 2.5.0 Beta</strong> &mdash; XFCE 4.18 desktop running Minecraft Java Edition 1.16.5 via OpenJDK 17 and LWJGL.</figcaption>
-      </figure>
-    </div>
+        <div class="hero-art" aria-hidden="true"></div>
+      </div>
+    </section>
 
-    <h2 id="features">Kernel &amp; Driver Highlights</h2>
-    <p>See the <a href="kernel-docs.html">Documentation</a> for detailed subsystem notes.</p>
+    <!-- Approach + cards -->
+    <section class="intro" id="approach" aria-labelledby="approach-title">
+      <div class="wrap">
+        <div class="section-split reveal">
+          <h2 id="approach-title">Systems, stitched <br />into every layer.</h2>
+          <a class="arrow-link" href="#projects">Read our approach <span aria-hidden="true">→</span></a>
+        </div>
 
-    <ul>
-      <li>SMP scheduling, virtual memory, and a virtual filesystem with native ext4, ext2, FAT32, and exFAT drivers.</li>
-      <li>Storage through NVMe, AHCI, IDE, and ramdisk devices.</li>
-      <li>VirtIO-GPU and LinuxKPI support for imported DRM drivers. AMDGPU and Nouveau support is under development.</li>
-      <li>Dual-stack IPv4 and IPv6 networking, USB input and mass storage, and Intel HDA, AC'97, SB16, and USB audio.</li>
-    </ul>
+        <div class="card-grid">
+          <article class="card reveal">
+            <img src="assets/card-kernel.svg" alt="" loading="lazy" />
+            <h3>A kernel from zero.</h3>
+            <p>AvoryOS ships its own kernel, drivers and desktop.</p>
+          </article>
 
-    <h2 id="userland">Userland Ecosystem</h2>
-    <p>The regular image uses the Axon-provisioned glibc root filesystem and includes desktop sessions such as KDE Plasma, Cinnamon, XFCE, IceWM, and Weston. The minimal image has its own smaller package list and XFCE/Xorg desktop.</p>
+          <article class="card reveal">
+            <img src="assets/card-compat.svg" alt="" loading="lazy" />
+            <h3>Runs what you already use.</h3>
+            <p>Linux applications and drivers, without giving up control.</p>
+          </article>
 
-    <h2 id="building">Building from Source</h2>
-    <p>Follow the <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/getting-started/building.md">upstream build guide</a> to install the Linux host dependencies, NASM, and Rust targets.</p>
-    <pre><code>git clone https://github.com/Hidotu-Labs/AvoryOS.git
-cd AvoryOS
-./bootstrap.sh
-make
-make run</code></pre>
-    <p>Use <code>make run-tcg</code> for software emulation. See <a href="docs-userland-build.html">Userland &amp; Build</a> for the minimal image and experimental AArch64 console.</p>
+          <article class="card reveal">
+            <img src="assets/card-layers.svg" alt="" loading="lazy" />
+            <h3>Every layer, ours.</h3>
+            <p>Bootloaders, compilers and package managers, written from scratch.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission -->
+    <section class="mission" id="mission" aria-labelledby="mission-title">
+      <div class="wrap">
+        <h2 id="mission-title" class="reveal">Our mission</h2>
+        <p class="reveal">Hidotu Labs builds software from the ground up. We write kernels, bootloaders and compilers to understand how technology works — then share everything we learn, in the open.</p>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <div class="wrap projects-grid">
+        <header class="projects-head reveal">
+          <h2 id="projects-title">What we build.</h2>
+          <p>Where our code runs today.</p>
+        </header>
+
+        <ul class="project-list">
+          <li class="reveal">
+            <a href="https://github.com/Hidotu-Labs/AvoryOS">
+              <img src="assets/icon-avory.svg" alt="" width="44" height="44" />
+              <span class="p-copy">
+                <span class="p-name">AvoryOS</span>
+                <span class="p-desc">An independent operating system with a custom kernel, Linux application and driver compatibility, and x86_64 with ongoing ARM64 support.</span>
+              </span>
+              <span class="p-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="reveal">
+            <a href="https://github.com/Hidotu-Labs/SolsticeSFG">
+              <img src="assets/icon-solstice.svg" alt="" width="44" height="44" />
+              <span class="p-copy">
+                <span class="p-name">SolsticeSFG</span>
+                <span class="p-desc">A pure C99 2D graphics library with a vector font engine, UI toolkit and cross-platform rendering backends.</span>
+              </span>
+              <span class="p-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="reveal">
+            <a href="https://github.com/Hidotu-Labs/Iris-libc">
+              <img src="assets/icon-iris.svg" alt="" width="44" height="44" />
+              <span class="p-copy">
+                <span class="p-name">Iris libc</span>
+                <span class="p-desc">A C library for AvoryOS, with a long-term goal of running programs built for the glibc API.</span>
+              </span>
+              <span class="p-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="reveal">
+            <a href="https://github.com/Hidotu-Labs/Krexo">
+              <img src="assets/icon-krexo.svg" alt="" width="44" height="44" />
+              <span class="p-copy">
+                <span class="p-name">Krexo</span>
+                <span class="p-desc">A multi-protocol bootloader speaking Linux Boot Protocol, Multiboot2, Limine and its own native protocol.</span>
+              </span>
+              <span class="p-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="reveal">
+            <a href="https://github.com/Hidotu-Labs/Axon">
+              <img src="assets/icon-axon.svg" alt="" width="44" height="44" />
+              <span class="p-copy">
+                <span class="p-name">Axon</span>
+                <span class="p-desc">A package manager combining native packaging with an Arch Linux package fallback.</span>
+              </span>
+              <span class="p-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Follow the thread -->
+    <section class="thread" id="involved" aria-labelledby="thread-title">
+      <div class="wrap">
+        <div class="thread-card reveal">
+          <h2 id="thread-title">Follow the thread.</h2>
+          <p>Research notes, releases and experiments, straight from the repositories. Only when there is something worth sharing.</p>
+
+          <form class="subscribe" id="subscribe" novalidate>
+            <label class="sr-only" for="email">Email address</label>
+            <input id="email" name="email" type="email" placeholder="Your email address" autocomplete="email" required />
+            <button type="submit">Subscribe <span aria-hidden="true">↗</span></button>
+          </form>
+
+          <p class="thread-note" id="subscribe-note" aria-live="polite">Newsletter launching soon — <a href="https://github.com/Hidotu-Labs">follow releases on GitHub</a> in the meantime.</p>
+        </div>
+      </div>
+      <div class="band" aria-hidden="true"></div>
+    </section>
+
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <span>AvoryOS &mdash; Hidotu-Labs &bull; Licensed under GPL-2.0</span>
-      <span>
-        <a href="kernel-docs.html">Docs</a> &bull;
-        <a href="https://github.com/Hidotu-Labs/AvoryOS">GitHub</a> &bull;
-        <a href="assets/room.png">Ascent Artwork</a>
-      </span>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Hidotu Labs — home">
+          <img class="brand-mark" src="assets/hidotu-mark.png" alt="" />
+        </a>
+        <p>© <span id="year">2026</span> Hidotu Labs. <br />Engineering beyond conventions.</p>
+        <div class="socials">
+          <a href="https://github.com/Hidotu-Labs" aria-label="Hidotu Labs on GitHub">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M12 .5A11.5 11.5 0 0 0 8.4 22.9c.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Explore">
+        <h3>Explore</h3>
+        <a href="#approach">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="docs/kernel-docs.html">Documentation</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Company">
+        <h3>Company</h3>
+        <a href="https://github.com/Hidotu-Labs">GitHub</a>
+        <a href="https://github.com/Hidotu-Labs/AvoryOS">AvoryOS</a>
+        <a href="#involved">Follow along</a>
+      </nav>
     </div>
   </footer>
 
   <script>
-    (function() {
-      var btn = document.getElementById('theme-toggle');
-      var stored = localStorage.getItem('avory_theme');
-      if (stored === 'dark') {
-        document.body.classList.add('dark');
+    (function () {
+      "use strict";
+
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var header = document.getElementById("site-header");
+      var toggle = document.getElementById("menu-toggle");
+      var menu = document.getElementById("mobile-menu");
+      var heroPin = document.querySelector(".hero-pin");
+      var heroStage = document.querySelector(".hero-stage");
+
+      function onScroll() {
+        var threshold = heroPin ? heroPin.offsetHeight - header.offsetHeight : 24;
+        header.classList.toggle("is-light", window.scrollY > threshold);
       }
-      btn.addEventListener('click', function() {
-        document.body.classList.toggle('dark');
-        localStorage.setItem('avory_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+      onScroll();
+
+      var ticking = false;
+      function updateHero() {
+        ticking = false;
+        if (reduced || !heroPin) return;
+        var total = heroPin.offsetHeight - window.innerHeight;
+        var progress = total > 0 ? Math.min(Math.max(window.scrollY / total, 0), 1) : 0;
+        heroStage.style.setProperty("--p", progress.toFixed(3));
+      }
+      function onScrollFrame() {
+        onScroll();
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateHero);
+        }
+      }
+      window.addEventListener("scroll", onScrollFrame, { passive: true });
+      window.addEventListener("resize", onScrollFrame, { passive: true });
+      updateHero();
+
+      var closeTimer = null;
+      function setMenu(open) {
+        if (closeTimer) {
+          window.clearTimeout(closeTimer);
+          closeTimer = null;
+        }
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        toggle.classList.toggle("is-open", open);
+        header.classList.toggle("is-open", open);
+        document.body.classList.toggle("menu-open", open);
+        if (open) {
+          menu.hidden = false;
+          requestAnimationFrame(function () { menu.classList.add("is-open"); });
+        } else {
+          menu.classList.remove("is-open");
+          closeTimer = window.setTimeout(function () {
+            menu.hidden = true;
+            closeTimer = null;
+          }, 260);
+        }
+      }
+      toggle.addEventListener("click", function () {
+        setMenu(toggle.getAttribute("aria-expanded") !== "true");
       });
+      menu.addEventListener("click", function (event) {
+        if (event.target.closest("a")) setMenu(false);
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+          setMenu(false);
+          toggle.focus();
+        }
+      });
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 1120 && toggle.getAttribute("aria-expanded") === "true") setMenu(false);
+      });
+
+      var items = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && !reduced) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-in");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: "0px 0px -6% 0px", threshold: 0.05 });
+        items.forEach(function (item) { io.observe(item); });
+      } else {
+        items.forEach(function (item) { item.classList.add("is-in"); });
+      }
+
+      var form = document.getElementById("subscribe");
+      var note = document.getElementById("subscribe-note");
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var input = document.getElementById("email");
+        if (!input.value || !input.checkValidity()) {
+          note.textContent = "Enter a valid email address.";
+          note.classList.add("is-error");
+          input.setAttribute("aria-invalid", "true");
+          input.focus();
+          return;
+        }
+        note.textContent = "Thanks — we'll announce the newsletter on GitHub.";
+        note.classList.remove("is-error");
+        input.removeAttribute("aria-invalid");
+        form.reset();
+      });
+
+      document.getElementById("year").textContent = String(new Date().getFullYear());
     })();
   </script>
 

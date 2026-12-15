@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="AvoryOS Documentation — PULSE scheduling, Linux-oriented syscalls, SMP, and QEMU workflows." />
+  <title>Kernel Docs: Scheduler &amp; Syscalls — AvoryOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../lander.css" />
+</head>
+<body class="docs">
+
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <a class="brand" href="../index.html" aria-label="Hidotu Labs — home">
+        <img class="brand-mark" src="../assets/hidotu-mark.png" alt="" />
+        <span>Hidotu Labs</span>
+      </a>
+      <nav class="docs-primary-nav" aria-label="Primary">
+        <a href="../index.html#approach">Research</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="kernel-docs.html" aria-current="page">Docs</a>
+        <a class="docs-github" href="https://github.com/Hidotu-Labs">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="docs-main">
+    <div class="doc-subnav" aria-label="Documentation Pages">
+      <a href="kernel-docs.html">1. Overview &amp; Layout</a>
+      <a href="docs-boot-memory.html">2. Boot &amp; Memory</a>
+      <a href="docs-scheduler-syscalls.html" class="active">3. Scheduler, Syscalls &amp; QEMU</a>
+      <a href="docs-vfs-storage.html">4. VFS &amp; Storage</a>
+      <a href="docs-graphics-net.html">5. Graphics &amp; Net</a>
+      <a href="docs-userland-build.html">6. Userland &amp; Build</a>
+    </div>
+
+    <h1>Scheduler, Syscalls &amp; QEMU</h1>
+    <p class="lead">x86_64 scheduling, Linux-oriented syscall compatibility, and guest launch profiles.</p>
+
+    <h2>SMP Scheduling</h2>
+    <p>The default kernel build selects PULSE, a weighted-fair scheduler with per-CPU run queues, service accounting, wakeup handling, and bounded work stealing. The alternative EEVDF backend can be selected with <code>SCHED_POLICY_BACKEND=eevfd</code>; PULSE is the default. The scheduler also handles timer deadlines, rescheduling IPIs, affinity, and process reaping. APIC setup uses ACPI information and retains a legacy interrupt path when the required APIC data is unavailable.</p>
+
+    <h2>Syscall Compatibility</h2>
+    <p>The x86_64 <code>SYSCALL</code> entry saves user state and dispatches through handlers registered by subsystem; internal errors use negative errno values, and unregistered calls return <code>-ENOSYS</code>. Implemented interfaces include process and thread lifecycle, file descriptors and filesystem operations, mappings, signals, futexes, timers, polling, sockets, shared memory, namespaces, asynchronous I/O, and selected compatibility calls. A 32-bit compatibility dispatcher also exists, but neither it nor the Linux-oriented interface implies complete Linux ABI coverage.</p>
+    <p>Syscall tracing is a compile-time kernel option: <code>make -C kernel SYSCALL_LOG=1</code> traces all processes, while <code>SYSCALL_LOG=browser</code> and <code>SYSCALL_LOG=sddm</code> filter selected process trees. These modes require a prepared kernel tree and can produce large logs.</p>
+
+    <h2>Running as a QEMU Guest</h2>
+    <p><code>make run</code> uses KVM, OVMF, Q35, an NVMe root disk, 4 GiB RAM, 8 virtual CPUs, VirtIO graphics, USB input, Intel HDA audio, and QEMU user-mode networking with RTL8139. Virgl and Venus are enabled in the standard graphics path; <code>RUN_VIRGL=0</code> selects 2D VirtIO graphics and <code>RUN_VENUS=0</code> disables guest Vulkan. <code>make run-tcg</code> uses software emulation. VFIO is a specialized host-device workflow, not a general GPU compatibility guarantee.</p>
+    <p>See the <a href="https://github.com/Hidotu-Labs/AvoryOS/tree/Rewrite/kernel/src/sched">scheduler implementation</a>, <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/kernel/processes-syscalls-and-compatibility.md">syscall compatibility</a>, and <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/docs/virtualization/qemu-and-vfio.md">QEMU and VFIO</a>. The active backend and its options are defined in the <a href="https://github.com/Hidotu-Labs/AvoryOS/blob/Rewrite/kernel/GNUmakefile">kernel makefile</a>.</p>
+
+    <div class="pager">
+      <a href="docs-boot-memory.html">← Previous: 2. Boot &amp; Memory Management</a>
+      <a href="docs-vfs-storage.html">Next: 4. VFS, Filesystems &amp; Storage →</a>
+    </div>
+  </main>
+
+  <footer class="docs-footer">
+    <div class="docs-footer-inner">
+      <span>AvoryOS Documentation · GPL-2.0</span>
+      <span><a href="../index.html">Hidotu Labs</a> <span aria-hidden="true">·</span> <a href="https://github.com/Hidotu-Labs/AvoryOS">AvoryOS on GitHub ↗</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>
